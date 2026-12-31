@@ -27,3 +27,38 @@ I'm a Senior Technical Product/Program Manager building a local-first AI operati
 One trace contract (`trace_id, repo, pillar, event, severity, payload, timestamp`): Verify findings become Govern training evidence; Govern's registry promotes only gate-passed models to Operate agents; Operate actions trigger Verify regression runs. New functionality plugs into a pillar — no rewiring.
 
 [LinkedIn](https://www.linkedin.com/in/alain-pierre)
+
+## Core roadmap — build checklist
+
+### Core (shared by every pillar)
+- [ ] Trace contract — shared event schema (`trace_id, repo, pillar, event, severity, payload, timestamp`); every repo emits/consumes
+- [x] Guardrail engine — allowlists, destructive-action blockers, approval gates, draft-only mode
+- [ ] Model registry — promoted/rollback models, eval scores, per-agent access
+- [x] Memory/state — SQLite/JSON state, snapshot context for dashboard chat
+- [x] Scheduler + backup — cadence slots, stuck-check, never-parallel runs
+- [x] Owner chat — ask any dashboard, answers from its snapshot, loopback-only
+- [x] Report/export — JSON/Markdown evidence, share-links with unlock/expiry
+- [ ] Identity/secrets — vault integration, PII scrubbing everywhere traces flow
+
+### Operate
+- [x] Email agent with human approval queue
+- [x] Earnings digest agent
+- [x] Travel-card agent
+- [ ] Registry-driven model selection in every agent
+- [ ] Action traces emitted on every run
+
+### Verify
+- [x] Web QA tester
+- [x] App QA tester
+- [ ] Findings exported as Govern-ready traces
+- [ ] Regression runs triggered by Operate events
+
+### Improve & Govern
+- [x] Dataset curation with PII scrubbing
+- [x] Fine-tune + eval gates + rollback
+- [ ] Trace ingestion from Verify/Operate
+- [ ] Registry API (`GET /api/registry/active`) + promotion/rollback events
+- [ ] Audit log across pillars
+
+### Later (not core)
+- [ ] Multi-user, cloud hosting, plugin marketplace, billing
