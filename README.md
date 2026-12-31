@@ -12,6 +12,9 @@ I'm a Senior Technical Product/Program Manager building a local-first AI operati
 - [ai-email-admin-agent](https://github.com/Alains11/ai-email-admin-agent) — inbox triage with human-in-the-loop guardrails + pipeline/conversion reporting
 - [ai-stock-earnings-agent](https://github.com/Alains11/ai-stock-earnings-agent) — earnings digests with expiring share-links and scheduled unlock
 - [ai-travel-card-agent](https://github.com/Alains11/ai-travel-card-agent) — travel-card and points optimization
+- [ai-job-search-agent](https://github.com/Alains11/ai-job-search-agent) — role scoring vs criteria, dedupe vs history, ranked shortlists; auto-apply denied
+- [ai-shop-agent](https://github.com/Alains11/ai-shop-agent) — price watches, budget-capped cart plans; checkout/pay denied
+- [ai-home-agent](https://github.com/Alains11/ai-home-agent) — maintenance due-checks, reminder plans; device actuation approval-gated
 
 ## Verify — QA that can't run wild
 - [ai-qa-website-tester](https://github.com/Alains11/ai-qa-website-tester) — Playwright web QA, host allowlists, a11y/broken-image checks, cadence/backup runs, dashboard `:8081`
@@ -21,7 +24,8 @@ I'm a Senior Technical Product/Program Manager building a local-first AI operati
 - [ai-model-retrain-pipeline](https://github.com/Alains11/ai-model-retrain-pipeline) — PII-scrubbed fine-tuning, eval gates, rollback registry, dashboard `:8080`
 
 ## Front door
-- [loop-monitor](https://github.com/Alains11/loop-monitor) — single dashboard `:8090`: traces, registry, findings, audit, owner chat across all pillars
+- [loop-monitor](https://github.com/Alains11/loop-monitor) — single dashboard `:8090`: traces, registry, findings, audit, owner chat across all pillars; multi-user roles/token auth, billing entitlements + usage metering, hosted demo page
+- [loop-core](https://github.com/Alains11/loop-core) — shared core: trace contract, model registry client, snapshot chat, plugin marketplace (manifest spec, index, install/list CLI)
 
 ## Flagship
 - [3D-printing-app](https://github.com/Alains11/3D-printing-app)
@@ -47,6 +51,7 @@ One trace contract (`trace_id, repo, pillar, event, severity, payload, timestamp
 - [x] Email agent with human approval queue
 - [x] Earnings digest agent
 - [x] Travel-card agent
+- [x] Job-search, shop, and home agents (plans-only, guardrailed)
 - [x] Registry-driven model selection in every agent
 - [x] Action traces emitted on every run
 
@@ -63,5 +68,9 @@ One trace contract (`trace_id, repo, pillar, event, severity, payload, timestamp
 - [x] Registry API (`GET /api/registry/active`) + promotion/rollback events
 - [x] Audit log across pillars
 
-### Later (not core)
-- [ ] Multi-user, cloud hosting, plugin marketplace, billing
+### Platform
+- [x] Multi-user — owner/editor/viewer roles, hashed token auth in loop-monitor
+- [x] Plugin marketplace — manifest spec, index, install/list CLI in loop-core
+- [x] Billing — plan entitlements, usage metering from traces, Stripe-ready checkout stub
+- [x] Hosted demo — static demo page with scrubbed demo traces
+- [ ] Cloud hosting / live checkout — needs domain, pricing, Stripe keys
