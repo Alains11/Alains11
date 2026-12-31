@@ -20,6 +20,9 @@ I'm a Senior Technical Product/Program Manager building a local-first AI operati
 ## Improve & Govern — evidence becomes better models
 - [ai-model-retrain-pipeline](https://github.com/Alains11/ai-model-retrain-pipeline) — PII-scrubbed fine-tuning, eval gates, rollback registry, dashboard `:8080`
 
+## Front door
+- [loop-monitor](https://github.com/Alains11/loop-monitor) — single dashboard `:8090`: traces, registry, findings, audit, owner chat across all pillars
+
 ## Flagship
 - [3D-printing-app](https://github.com/Alains11/3D-printing-app)
 
